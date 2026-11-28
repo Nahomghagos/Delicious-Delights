@@ -12,7 +12,7 @@ public class Order {
     public void addItem(OrderItem item) {
         items.add(item);
     }
-    public List<OrderItem> getItem(){
+    public List<OrderItem> getTotal(){
         return items;
     }
 
