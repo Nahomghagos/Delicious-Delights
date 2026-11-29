@@ -3,7 +3,6 @@ package com.pluralsight.order;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Stream;
 
 public class Order {
     private List<OrderItem> items = new ArrayList<>();

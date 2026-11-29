@@ -10,6 +10,7 @@ public class RegularTopping extends Topping {
  }
  @Override
  public BigDecimal getPrice(String size){
+  BigDecimal basePrice = new BigDecimal(0);
   return null;
  }
 }
