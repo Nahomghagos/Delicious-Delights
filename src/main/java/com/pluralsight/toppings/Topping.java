@@ -1,4 +1,7 @@
 package com.pluralsight.toppings;
 
-public class Topping {
+import java.math.BigDecimal;
+
+public abstract class Topping {
+    public abstract BigDecimal getPrice(String size);
 }
