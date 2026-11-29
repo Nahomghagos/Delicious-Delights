@@ -1,15 +1,17 @@
-package com.pluralsight.toppings;
+package com.pluralsight.toppings.extoppings;
+
+import com.pluralsight.toppings.Topping;
 
 import java.math.BigDecimal;
 
 public class Sauce extends Topping {
-    private String name;
 
     public Sauce(String name) {
-        this.name = name;
+        super(name);
     }
 @Override
 public BigDecimal getPrice(String size){
+
         return null;
 }
 

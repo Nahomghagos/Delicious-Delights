@@ -5,7 +5,8 @@ import java.math.BigDecimal;
 public class PremiumTopping extends Topping{
     private boolean extraPortion;
 
-    public PremiumTopping(boolean extraPortion) {
+    public PremiumTopping(boolean extraPortion, String name) {
+        super(name);
         this.extraPortion = extraPortion;
     }
 

@@ -5,10 +5,11 @@ import com.pluralsight.toppings.PremiumTopping;
 import java.math.BigDecimal;
 
 public class Cheese extends PremiumTopping {
-    private String name;
-    public Cheese(boolean extraPortion) {
-        super(extraPortion);
-        this.name = name;
+
+
+
+    public Cheese(boolean extraPortion,String name) {
+        super(extraPortion, name);
     }
     @Override
     public BigDecimal getPrice (String size){

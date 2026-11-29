@@ -6,7 +6,7 @@ public class RegularTopping extends Topping {
  private String name;
 
  public RegularTopping(String name) {
-  this.name = name;
+               super(name);
  }
  @Override
  public BigDecimal getPrice(String size){
