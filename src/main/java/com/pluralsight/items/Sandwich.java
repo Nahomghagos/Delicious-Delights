@@ -53,9 +53,8 @@ public class Sandwich implements OrderItem {
 
     }
     public String getDescription(){
-        String description = bread + " " + size + (toasted ? ", toasted" : "");
 
-        return description;
+        return bread + " " + size + (toasted ? ", toasted" : "");
     }
 }
 
