@@ -10,6 +10,10 @@ public class PremiumTopping extends Topping{
         this.extraPortion = extraPortion;
     }
 
+    public boolean isExtraPortion() {
+        return extraPortion;
+    }
+
     public void setExtraPortion(boolean extraPortion) {
         this.extraPortion = extraPortion;
     }
@@ -17,5 +21,6 @@ public class PremiumTopping extends Topping{
     @Override
     public BigDecimal getPrice(String size) {
         return null;
+
     }
 }

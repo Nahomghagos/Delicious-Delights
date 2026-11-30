@@ -48,9 +48,7 @@ public class Sandwich implements OrderItem {
             for (Topping topping : toppings) {
                 total = total.add(topping.getPrice(size));
             }
-
-        return total;
-
+            return total;
     }
     public String getDescription(){
 
