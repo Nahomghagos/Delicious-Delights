@@ -14,11 +14,11 @@ public class Chips implements OrderItem {
 
     @Override
     public BigDecimal getPrice() {
-        return null;
+        return new BigDecimal("1.50");
     }
 
     @Override
     public String getDescription() {
-        return "";
+        return type + " ";
     }
 }
