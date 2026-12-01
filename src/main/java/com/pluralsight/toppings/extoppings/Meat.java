@@ -7,25 +7,27 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Meat extends PremiumTopping {
-    private final Map<String, BigDecimal> price = new HashMap<>();
+    private final Map<String, BigDecimal> price = Map.of(
+            "4", new BigDecimal("0.50"),
+        "8", new BigDecimal("1.00"),
+        "12", new BigDecimal("1.50")
+            );
+
 
     public Meat(boolean extraPortion,String name) {
         super(extraPortion, name);
     }
     @Override
     public BigDecimal getPrice(String size){
-        BigDecimal total = BigDecimal.ZERO;
-        if(isExtraPortion()) {
-            total = price.put("4", new BigDecimal("0.50"));
-            price.put("8", new BigDecimal("1.00"));
-            price.put("12", new BigDecimal("1.50"));
 
-        }
+
+        BigDecimal total = price.get(size);
+
         if (total == null){
             throw new IllegalArgumentException(
                     "Invalid size "
             );
         }
-        return total;
+        return isExtraPortion() ? total : BigDecimal.ZERO;
     }
 }

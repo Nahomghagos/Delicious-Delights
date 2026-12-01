@@ -8,25 +8,30 @@ import java.util.Map;
 
 public class Cheese extends PremiumTopping {
 
-    private final Map<String, BigDecimal> price = new HashMap<>();
+    private final Map<String, BigDecimal> price = Map.of(
+            "4", new BigDecimal("0.30"),
+        "8", new BigDecimal("0.60"),
+        "12", new BigDecimal("o.90")
+    );
+
+
 
     public Cheese(boolean extraPortion, String name) {
         super(extraPortion, name);
     }
 
+
     @Override
     public BigDecimal getPrice(String size) {
-        BigDecimal total = BigDecimal.ZERO;
-        if (isExtraPortion()) {
-            total = price.put("4", new BigDecimal("0.30"));
-            price.put("8", new BigDecimal("0.60"));
-            price.put("12", new BigDecimal("o.90"));
-        }
+
+
+        BigDecimal total = price.get(size);
+
         if (total == null) {
             throw new IllegalArgumentException(
                     "Invalid size "
             );
         }
-        return total;
+        return isExtraPortion() ? total : BigDecimal.ZERO;
     }
 }
