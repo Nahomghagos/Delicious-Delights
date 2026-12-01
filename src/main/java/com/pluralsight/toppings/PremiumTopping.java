@@ -1,9 +1,15 @@
 package com.pluralsight.toppings;
 
 import java.math.BigDecimal;
+import java.util.Map;
 
 public class PremiumTopping extends Topping{
     private boolean extraPortion;
+    private final Map<String, BigDecimal> price = Map.of(
+            "4", new BigDecimal("1.00"),
+            "8", new BigDecimal("2.00"),
+            "12", new BigDecimal("3.00")
+    );
 
     public PremiumTopping(boolean extraPortion, String name) {
         super(name);
@@ -20,7 +26,11 @@ public class PremiumTopping extends Topping{
 
     @Override
     public BigDecimal getPrice(String size) {
-        return null;
+        BigDecimal total = price.get(size);
 
+        if(total == null){
+            throw new IllegalArgumentException();
+        }
+        return total;
     }
 }

@@ -28,6 +28,6 @@ public class Meat extends PremiumTopping {
                     "Invalid size "
             );
         }
-        return isExtraPortion() ? total : BigDecimal.ZERO;
+        return isExtraPortion() ? total.add(super.getPrice(size)): super.getPrice(size);
     }
 }
