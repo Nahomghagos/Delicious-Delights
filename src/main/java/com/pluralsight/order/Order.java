@@ -13,14 +13,15 @@ public class Order {
     }
     public void addItem(OrderItem item) {
         items.add(item);
+        empty = false;
     }
     public boolean isEmpty() {
         return empty;
     }
-    public List<OrderItem> getitems(){
+    public List<OrderItem> getItems(){
         return items;
     }
-    public BigDecimal getTotal(List<OrderItem> items){
+    public BigDecimal getTotal(){
         BigDecimal total = new BigDecimal(0);
 
         for (OrderItem item : items) {
@@ -28,13 +29,12 @@ public class Order {
         }
         return total;
     }
-    public String getDescriptin(){
-        return items + " " + (isEmpty() ? getRecietText() == null : getRecietText());
-    }
-    public String getRecietText() {
+    public String getReceiptText() {
         String receipt = "";
+        if (isEmpty())
+            return "your order is empty ";
         for (OrderItem item : items) {
-            receipt = getDescriptin() + " -$" + getTotal(getitems());
+            receipt = item.getDescription() + " -$" + getTotal();
 
             }
         return  receipt;
