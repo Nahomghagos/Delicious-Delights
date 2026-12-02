@@ -19,15 +19,7 @@ public class UserInterface {
 
     public static void main(String[] args) {
 
-
-        List<String> sandwichSize = new ArrayList<>();
-        List<String> meatChoice = new ArrayList<>();
-        List<String> cheeseChoice = new ArrayList<>();
-        List<String> toppingChoice = new ArrayList<>();
-        List<String> sauceChoice = new ArrayList<>();
-        List<String> drinkChoice = new ArrayList<>();
-        List<String> drinkSize = new ArrayList<>();
-        List<String> chipChoice = new ArrayList<>();
+        menu();
 
     }
 
@@ -69,9 +61,9 @@ public class UserInterface {
 
             switch (choice) {
                 case "1" -> addSandwich(order);
-                case "2" -> addDrink();
-                case "3" -> addChips();
-                case "4" -> checkout();
+                case "2" -> addDrink(order);
+               // case "3" -> addChips();
+                //case "4" -> checkout();
                 case "0" -> ordering = false;
                 default -> menu();
 
@@ -137,7 +129,51 @@ public class UserInterface {
 
         Sandwich sandwich = new Sandwich(bread, size, toasted);
         order.addItem(sandwich);
+        System.out.println(sandwich.getDescription() + " -$" + sandwich.getPrice());
     }
+    private static void addDrink(Order order) {
+        System.out.println("Choose drink size ");
+        System.out.println("1) Small");
+        System.out.println("2) Medium");
+        System.out.println("3) Large");
+
+        String sizeChoice = myScanner.nextLine();
+        String size;
+
+        switch (sizeChoice) {
+            case "1" -> size = "Small";
+            case "2" -> size = "Medium";
+            case "3" -> size = "Large";
+            default -> {
+                System.out.println("please try again ");
+                return;
+            }
+        }
+        System.out.println("Choose drink flavor ");
+        System.out.println("1) Cola");
+        System.out.println("2) Lemonade");
+        System.out.println("3) Iced Tea");
+        System.out.println("4) Water");
+
+        String flavorChoice = myScanner.nextLine();
+        String flavor;
+
+        switch (flavorChoice) {
+            case "1" -> flavor = "cola";
+            case "2" -> flavor = "lemonade";
+            case "3" -> flavor = "iced tea";
+            case "4" -> flavor = "water";
+            default -> {
+                System.out.println("please try again ");
+                return;
+            }
+        }
+
+        Drink drink = new Drink(size, flavor);
+        order.addItem(drink);
+        System.out.println(drink.getDescription() +  " -$" + drink.getPrice());
+    }
+
 }
 
 
