@@ -30,4 +30,7 @@ public class Meat extends PremiumTopping {
         }
         return isExtraPortion() ? total.add(super.getPrice(size)): super.getPrice(size);
     }
+    public String getDescription(){
+        return getName() + " sandwich";
+}
 }

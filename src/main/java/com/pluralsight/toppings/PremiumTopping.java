@@ -5,6 +5,12 @@ import java.util.Map;
 
 public class PremiumTopping extends Topping{
     private boolean extraPortion;
+    private String name;
+
+    public String getName() {
+        return name;
+    }
+
     private final Map<String, BigDecimal> price = Map.of(
             "4", new BigDecimal("1.00"),
             "8", new BigDecimal("2.00"),
@@ -14,6 +20,7 @@ public class PremiumTopping extends Topping{
     public PremiumTopping(boolean extraPortion, String name) {
         super(name);
         this.extraPortion = extraPortion;
+        this.name = name;
     }
 
     public boolean isExtraPortion() {

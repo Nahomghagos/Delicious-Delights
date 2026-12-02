@@ -54,7 +54,6 @@ public class UserInterface {
             System.out.println("4) Checkout ");
             System.out.println("0) Cancel Order ");
 
-            Scanner myScanner = new Scanner(System.in);
             String choice = myScanner.nextLine();
 
             switch (choice) {
@@ -63,8 +62,6 @@ public class UserInterface {
                 case "3" -> addChips(order);
                 //case "4" -> checkout();
                 case "0" -> ordering = false;
-                default -> menu();
-
             }
 
         }
@@ -125,9 +122,14 @@ public class UserInterface {
             return;
         }
 
+
         Sandwich sandwich = new Sandwich(bread, size, toasted);
         order.addItem(sandwich);
-        System.out.println(sandwich.getDescription() + ", -$" + sandwich.getPrice());
+        System.out.println();
+
+        addMeat(sandwich);
+        System.out.println(sandwich.getDescription() + " -$" + sandwich.getPrice()
+        );
     }
     private static void addDrink(Order order) {
         System.out.println("Choose drink size ");
@@ -196,6 +198,60 @@ public class UserInterface {
         order.addItem(chips);
         System.out.println(chips.getDescription() + " -$" + chips.getPrice());
     }
+    private static void addMeat(Sandwich sandwich) {
+        boolean addingMeat = true;
+
+
+        while (addingMeat) {
+            System.out.println("Choose meat ");
+            System.out.println("1) Steak");
+            System.out.println("2) Ham");
+            System.out.println("3) Salami");
+            System.out.println("0) Done");
+
+            String meatChoice = myScanner.nextLine();
+
+            if (meatChoice.equals("0")) {
+               addingMeat = false;
+            }
+
+            String meatName;
+
+            switch (meatChoice) {
+                case "1" -> meatName = "Steak";
+                case "2" -> meatName = "Ham";
+                case "3" -> meatName = "Salami";
+                default ->{
+                    System.out.println("please try again ");
+                    return;
+                }
+
+            }
+
+            System.out.println("Extra?");
+            System.out.println("1) Yes");
+            System.out.println("2) No");
+
+            String extraChoice = myScanner.nextLine();
+            boolean extraPortion;
+
+            if (extraChoice.equals("1")) {
+                extraPortion = true;
+            } else if (extraChoice.equals("2")) {
+                extraPortion = false;
+            } else {
+                System.out.println("please try again ");
+                return;
+            }
+
+            Meat meat = new Meat(extraPortion, meatName);
+            sandwich.addTopping(meat);
+            System.out.println(meat.getDescription());
+
+            addingMeat = false;
+        }
+    }
+
 
 
 }
