@@ -14,16 +14,16 @@ public class Sandwich implements OrderItem {
     private String size;
     private boolean toasted;
     private List<Topping> toppings = new ArrayList<>();
-    private final Map<String, BigDecimal> basePrices = new HashMap<>();
+    private final Map<String, BigDecimal> basePrices = Map.of(
+            "4", new BigDecimal("5.50"),
+            "8", new BigDecimal("7.00"),
+        "12", new BigDecimal("8.50")
+    );
 
     public Sandwich(String bread, String size, boolean toasted) {
         this.bread = bread;
         this.size = size;
         this.toasted = toasted;
-
-        basePrices.put("4", new BigDecimal("5.50"));
-        basePrices.put("8", new BigDecimal("7.00"));
-        basePrices.put("12", new BigDecimal("8.50"));
 
     }
 

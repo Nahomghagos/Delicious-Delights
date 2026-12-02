@@ -14,8 +14,6 @@ public class Cheese extends PremiumTopping {
         "12", new BigDecimal("o.90")
     );
 
-
-
     public Cheese(boolean extraPortion, String name) {
         super(extraPortion, name);
     }
