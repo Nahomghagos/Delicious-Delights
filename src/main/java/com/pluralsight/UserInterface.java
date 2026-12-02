@@ -18,13 +18,11 @@ import java.util.Scanner;
 public class UserInterface {
 
     public static void main(String[] args) {
-
         menu();
-
     }
 
     private static boolean ordering = true;
-    private static Scanner myScanner = new Scanner(System.in);
+    private static final Scanner myScanner = new Scanner(System.in);
 
     private static void menu() {
         while (ordering) {
@@ -62,7 +60,7 @@ public class UserInterface {
             switch (choice) {
                 case "1" -> addSandwich(order);
                 case "2" -> addDrink(order);
-               // case "3" -> addChips();
+                case "3" -> addChips(order);
                 //case "4" -> checkout();
                 case "0" -> ordering = false;
                 default -> menu();
@@ -129,7 +127,7 @@ public class UserInterface {
 
         Sandwich sandwich = new Sandwich(bread, size, toasted);
         order.addItem(sandwich);
-        System.out.println(sandwich.getDescription() + " -$" + sandwich.getPrice());
+        System.out.println(sandwich.getDescription() + ", -$" + sandwich.getPrice());
     }
     private static void addDrink(Order order) {
         System.out.println("Choose drink size ");
@@ -173,6 +171,32 @@ public class UserInterface {
         order.addItem(drink);
         System.out.println(drink.getDescription() +  " -$" + drink.getPrice());
     }
+    private static void addChips(Order order) {
+        System.out.println("Choose chips ");
+        System.out.println("1) Classic");
+        System.out.println("2) BBQ");
+        System.out.println("3) Sour Cream");
+        System.out.println("4) Salt and Vinegar");
+
+        String chipChoice = myScanner.nextLine();
+        String chipType;
+
+        switch (chipChoice) {
+            case "1" -> chipType = "classic";
+            case "2" -> chipType = "bbq";
+            case "3" -> chipType = "sour cream";
+            case "4" -> chipType = "salt and vinegar";
+            default -> {
+                System.out.println("please try again ");
+                return;
+            }
+        }
+
+        Chips chips = new Chips(chipType);
+        order.addItem(chips);
+        System.out.println(chips.getDescription() + " -$" + chips.getPrice());
+    }
+
 
 }
 
