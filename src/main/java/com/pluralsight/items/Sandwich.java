@@ -50,9 +50,16 @@ public class Sandwich implements OrderItem {
             }
             return total;
     }
-    public String getDescription(){
+    @Override
+    public String getDescription() {
+        String description = bread + " " + size + (toasted ? ", toasted" : "");
 
-        return bread + " " + size + (toasted ? ", toasted" : "");
+        for (Topping topping : toppings) {
+            description += ", " + topping.getDescription();
+        }
+
+        return description;
     }
+
 }
 

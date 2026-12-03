@@ -10,4 +10,7 @@ public abstract class Topping {
     }
 
     public abstract BigDecimal getPrice(String size);
+    public String getDescription(){
+        return null;
+    };
 }

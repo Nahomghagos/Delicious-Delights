@@ -10,8 +10,8 @@ public class Cheese extends PremiumTopping {
 
     private final Map<String, BigDecimal> price = Map.of(
             "4", new BigDecimal("0.30"),
-        "8", new BigDecimal("0.60"),
-        "12", new BigDecimal("o.90")
+            "8", new BigDecimal("0.60"),
+            "12", new BigDecimal("0.90")
     );
 
     public Cheese(boolean extraPortion, String name) {
@@ -31,5 +31,9 @@ public class Cheese extends PremiumTopping {
             );
         }
         return isExtraPortion() ? total.add(super.getPrice(size)) : super.getPrice(size);
+    }
+
+    public String getDescription() {
+        return getName() + " Cheese";
     }
 }

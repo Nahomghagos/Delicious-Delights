@@ -6,6 +6,7 @@ import com.pluralsight.items.Sandwich;
 import com.pluralsight.order.Order;
 import com.pluralsight.order.OrderItem;
 import com.pluralsight.toppings.Topping;
+import com.pluralsight.toppings.extoppings.Cheese;
 import com.pluralsight.toppings.extoppings.Meat;
 
 import java.nio.charset.StandardCharsets;
@@ -128,8 +129,8 @@ public class UserInterface {
         System.out.println();
 
         addMeat(sandwich);
-        System.out.println(sandwich.getDescription() + " -$" + sandwich.getPrice()
-        );
+        addCheese(sandwich);
+        System.out.println(sandwich.getDescription() + " -$" + sandwich.getPrice());
     }
     private static void addDrink(Order order) {
         System.out.println("Choose drink size ");
@@ -207,13 +208,8 @@ public class UserInterface {
             System.out.println("1) Steak");
             System.out.println("2) Ham");
             System.out.println("3) Salami");
-            System.out.println("0) Done");
 
             String meatChoice = myScanner.nextLine();
-
-            if (meatChoice.equals("0")) {
-               addingMeat = false;
-            }
 
             String meatName;
 
@@ -246,9 +242,56 @@ public class UserInterface {
 
             Meat meat = new Meat(extraPortion, meatName);
             sandwich.addTopping(meat);
-            System.out.println(meat.getDescription());
 
             addingMeat = false;
+        }
+
+    }
+    private static void addCheese(Sandwich sandwich) {
+        boolean addingCheese = true;
+
+        while (addingCheese) {
+            System.out.println("Choose cheese");
+            System.out.println("1) American");
+            System.out.println("2) Provolone");
+            System.out.println("3) Cheddar");
+            System.out.println("4) Swiss");
+
+            String cheeseChoice = myScanner.nextLine();
+
+            String cheeseName;
+
+            switch (cheeseChoice) {
+                case "1" -> cheeseName = "American";
+                case "2" -> cheeseName = "Provolone";
+                case "3" -> cheeseName = "Cheddar";
+                case "4" -> cheeseName = "Swiss";
+                default -> {
+                    System.out.println("please try again ");
+                    return;
+                }
+            }
+
+            System.out.println("Extra?");
+            System.out.println("1) Yes");
+            System.out.println("2) No");
+
+            String extraChoice = myScanner.nextLine();
+            boolean extraPortion;
+
+            if (extraChoice.equals("1")) {
+                extraPortion = true;
+            } else if (extraChoice.equals("2")) {
+                extraPortion = false;
+            } else {
+                System.out.println("please try again ");
+                return;
+            }
+
+            Cheese cheese = new Cheese(extraPortion, cheeseName);
+            sandwich.addTopping(cheese);
+
+            addingCheese = false;
         }
     }
 
