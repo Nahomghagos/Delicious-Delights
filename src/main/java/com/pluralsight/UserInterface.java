@@ -27,7 +27,7 @@ public class UserInterface {
 
         while (ordering) {
 
-            System.out.println(" D&D \n Delicious Delights");
+            System.out.println("D&D \n Delicious Delights");
             System.out.println("1) New Order");
             System.out.println("0) Exit");
 
@@ -52,6 +52,8 @@ public class UserInterface {
             System.out.println("2) Add Drink ");
             System.out.println("3) Add Chips ");
             System.out.println("4) Checkout ");
+            System.out.println("5) BLT");
+            System.out.println("6) PhillyCheeseSteak");
             System.out.println("0) Cancel Order ");
 
             String choice = myScanner.nextLine();
@@ -61,6 +63,8 @@ public class UserInterface {
                 case "2" -> addDrink(order);
                 case "3" -> addChips(order);
                 case "4" -> checkout(order);
+                case "5" -> addBLT(order);
+                case "6" -> addPhillyCheeseSteak(order);
                 case "0" -> ordering = false;
             }
 
@@ -68,6 +72,9 @@ public class UserInterface {
 
     }
     private static void addSandwich(Order order) {
+
+
+
         System.out.println("Choose bread:");
         System.out.println("1) White");
         System.out.println("2) Wheat");
@@ -367,9 +374,30 @@ public class UserInterface {
         RegularTopping topping = new RegularTopping(toppingName);
         sandwich.addTopping(topping);
     }
+    public static void addBLT (Order order){
+        Sandwich sandwich = new Sandwich("White","8",true);
 
+        sandwich.addTopping(new Meat(false,"Bacon"));
+        sandwich.addTopping(new Cheese(false,"Cheddar"));
+        sandwich.addTopping(new RegularTopping("Lettuce"));
+        sandwich.addTopping(new RegularTopping("Tomatoes"));
+        sandwich.addTopping(new Sauce("Ranch"));
 
+        order.addItem(sandwich);
+        System.out.println(order.getReceiptText());
+    }
+    public static void addPhillyCheeseSteak (Order order){
+        Sandwich sandwich = new Sandwich("White","8",true);
 
+        sandwich.addTopping(new Meat(false,"Steak"));
+        sandwich.addTopping(new Cheese(false,"American Cheese"));
+        sandwich.addTopping(new RegularTopping("peppers"));
+        sandwich.addTopping(new RegularTopping("Mayo"));
+        sandwich.addTopping(new Sauce("Toasted"));
+
+        order.addItem(sandwich);
+        System.out.println(order.getReceiptText());
+    }
 }
 
 
