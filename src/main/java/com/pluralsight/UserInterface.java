@@ -8,6 +8,7 @@ import com.pluralsight.order.OrderItem;
 import com.pluralsight.toppings.Topping;
 import com.pluralsight.toppings.extoppings.Cheese;
 import com.pluralsight.toppings.extoppings.Meat;
+import com.pluralsight.toppings.extoppings.Sauce;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -129,6 +130,7 @@ public class UserInterface {
         Sandwich sandwich = new Sandwich(bread, size, toasted);
         addMeat(sandwich);
         addCheese(sandwich);
+        addSauce(sandwich);
         order.addItem(sandwich);
 
         System.out.println(sandwich.getDescription() + " -$" + sandwich.getPrice());
@@ -304,6 +306,36 @@ public class UserInterface {
         ReceiptWriter receiptWriter = new ReceiptWriter();
         receiptWriter.printAndSaveReceipt(order);
     }
+    private static void addSauce(Sandwich sandwich) {
+        System.out.println("Choose a sauce");
+        System.out.println("1) Mayo");
+        System.out.println("2) Mustard");
+        System.out.println("3) Ketchup");
+        System.out.println("4) Ranch");
+        System.out.println("5) Thousand Islands");
+        System.out.println("6) Vinaigrette");
+
+        String sauceChoice = myScanner.nextLine();
+
+        String sauceName;
+
+        switch (sauceChoice) {
+            case "1" -> sauceName = "Mayo";
+            case "2" -> sauceName = "Mustard";
+            case "3" -> sauceName = "Ketchup";
+            case "4" -> sauceName = "Ranch";
+            case "5" -> sauceName = "Thousand Islands";
+            case "6" -> sauceName = "Vinaigrette";
+            default -> {
+                System.out.println("Please try again.");
+                return;
+            }
+        }
+        Sauce sauce = new Sauce(sauceName);
+        sandwich.addTopping(sauce);
+
+    }
+
 
 
 }
