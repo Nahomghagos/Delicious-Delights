@@ -4,16 +4,11 @@ import com.pluralsight.items.Chips;
 import com.pluralsight.items.Drink;
 import com.pluralsight.items.Sandwich;
 import com.pluralsight.order.Order;
-import com.pluralsight.order.OrderItem;
 import com.pluralsight.toppings.RegularTopping;
-import com.pluralsight.toppings.Topping;
 import com.pluralsight.toppings.extoppings.Cheese;
 import com.pluralsight.toppings.extoppings.Meat;
 import com.pluralsight.toppings.extoppings.Sauce;
-
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 
@@ -73,7 +68,7 @@ public class UserInterface {
 
     }
     private static void addSandwich(Order order) {
-        System.out.println("Choose bread ");
+        System.out.println("Choose bread:");
         System.out.println("1) White");
         System.out.println("2) Wheat");
         System.out.println("3) Rye");
@@ -93,7 +88,7 @@ public class UserInterface {
             }
         }
 
-        System.out.println("sandwich size ");
+        System.out.println("sandwich size:");
         System.out.println("1) 4");
         System.out.println("2) 8");
         System.out.println("3) 12");
@@ -111,7 +106,7 @@ public class UserInterface {
             }
         }
 
-        System.out.println("would you like it toasted? ");
+        System.out.println("would you like it toasted?");
         System.out.println("1) Yes");
         System.out.println("2) No");
 
@@ -138,7 +133,7 @@ public class UserInterface {
         System.out.println(sandwich.getDescription() + " -$" + sandwich.getPrice());
     }
     private static void addDrink(Order order) {
-        System.out.println("Choose drink size ");
+        System.out.println("Choose drink size:");
         System.out.println("1) Small");
         System.out.println("2) Medium");
         System.out.println("3) Large");
@@ -155,7 +150,7 @@ public class UserInterface {
                 return;
             }
         }
-        System.out.println("Choose drink flavor ");
+        System.out.println("Choose drink flavor:");
         System.out.println("1) Cola");
         System.out.println("2) Lemonade");
         System.out.println("3) Iced Tea");
@@ -209,7 +204,7 @@ public class UserInterface {
 
 
         while (addingMeat) {
-            System.out.println("Choose meat ");
+            System.out.println("Choose meat:");
             System.out.println("1) Steak");
             System.out.println("2) Ham");
             System.out.println("3) Salami");
@@ -256,7 +251,7 @@ public class UserInterface {
         boolean addingCheese = true;
 
         while (addingCheese) {
-            System.out.println("Choose cheese");
+            System.out.println("Choose cheese:");
             System.out.println("1) American");
             System.out.println("2) Provolone");
             System.out.println("3) Cheddar");
@@ -309,7 +304,7 @@ public class UserInterface {
         receiptWriter.printAndSaveReceipt(order);
     }
     private static void addSauce(Sandwich sandwich) {
-        System.out.println("Choose a sauce");
+        System.out.println("Choose a sauce:");
         System.out.println("1) Mayo");
         System.out.println("2) Mustard");
         System.out.println("3) Ketchup");
