@@ -5,6 +5,7 @@ import com.pluralsight.items.Drink;
 import com.pluralsight.items.Sandwich;
 import com.pluralsight.order.Order;
 import com.pluralsight.order.OrderItem;
+import com.pluralsight.toppings.RegularTopping;
 import com.pluralsight.toppings.Topping;
 import com.pluralsight.toppings.extoppings.Cheese;
 import com.pluralsight.toppings.extoppings.Meat;
@@ -130,6 +131,7 @@ public class UserInterface {
         Sandwich sandwich = new Sandwich(bread, size, toasted);
         addMeat(sandwich);
         addCheese(sandwich);
+        addRegularTopping(sandwich);
         addSauce(sandwich);
         order.addItem(sandwich);
 
@@ -334,6 +336,41 @@ public class UserInterface {
         Sauce sauce = new Sauce(sauceName);
         sandwich.addTopping(sauce);
 
+    }
+    private static void addRegularTopping(Sandwich sandwich) {
+        System.out.println("Choose a regular topping:");
+        System.out.println("1) Lettuce");
+        System.out.println("2) Peppers");
+        System.out.println("3) Onions");
+        System.out.println("4) Tomatoes");
+        System.out.println("5) Jalapeños");
+        System.out.println("6) Cucumbers");
+        System.out.println("7) Pickles");
+        System.out.println("8) Guacamole");
+        System.out.println("9) Mushrooms");
+
+        String toppingChoice = myScanner.nextLine();
+
+        String toppingName;
+
+        switch (toppingChoice) {
+            case "1" -> toppingName = "Lettuce";
+            case "2" -> toppingName = "Peppers";
+            case "3" -> toppingName = "Onions";
+            case "4" -> toppingName = "Tomatoes";
+            case "5" -> toppingName = "Jalapeños";
+            case "6" -> toppingName = "Cucumbers";
+            case "7" -> toppingName = "Pickles";
+            case "8" -> toppingName = "Guacamole";
+            case "9" -> toppingName = "Mushrooms";
+            default -> {
+                System.out.println("Please try again.");
+                return;
+            }
+        }
+
+        RegularTopping topping = new RegularTopping(toppingName);
+        sandwich.addTopping(topping);
     }
 
 
