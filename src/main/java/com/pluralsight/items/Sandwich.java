@@ -52,7 +52,7 @@ public class Sandwich implements OrderItem {
     }
     @Override
     public String getDescription() {
-        String description = bread + " " + size + (toasted ? ", toasted" : "");
+        String description = bread + " " + size + " Inch" + (toasted ? ", toasted" : "");
 
         for (Topping topping : toppings) {
             description += ", " + topping.getDescription();

@@ -22,10 +22,12 @@ public class UserInterface {
         menu();
     }
 
-    private static boolean ordering = true;
+
     private static final Scanner myScanner = new Scanner(System.in);
 
     private static void menu() {
+         boolean ordering = true;
+
         while (ordering) {
 
             System.out.println(" D&D \n Delicious Delights");
@@ -61,7 +63,7 @@ public class UserInterface {
                 case "1" -> addSandwich(order);
                 case "2" -> addDrink(order);
                 case "3" -> addChips(order);
-                //case "4" -> checkout();
+                case "4" -> checkout(order);
                 case "0" -> ordering = false;
             }
 
@@ -125,11 +127,10 @@ public class UserInterface {
 
 
         Sandwich sandwich = new Sandwich(bread, size, toasted);
-        order.addItem(sandwich);
-        System.out.println();
-
         addMeat(sandwich);
         addCheese(sandwich);
+        order.addItem(sandwich);
+
         System.out.println(sandwich.getDescription() + " -$" + sandwich.getPrice());
     }
     private static void addDrink(Order order) {
@@ -294,7 +295,15 @@ public class UserInterface {
             addingCheese = false;
         }
     }
+    private static void checkout(Order order) {
+        if (order.isEmpty()) {
+            System.out.println("Your order is empty.");
+            return;
+        }
 
+        ReceiptWriter receiptWriter = new ReceiptWriter();
+        receiptWriter.printAndSaveReceipt(order);
+    }
 
 
 }

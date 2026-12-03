@@ -31,13 +31,14 @@ public class Order {
     }
     public String getReceiptText() {
         String receipt = "";
-        if (isEmpty())
+        if (isEmpty()) {
             return "your order is empty ";
+        }
         for (OrderItem item : items) {
-            receipt = item.getDescription() + " -$" + getTotal();
+            receipt += item.getDescription() + " -$" + item.getPrice() + "\n";
 
             }
-        return  receipt;
+        return  receipt += "total" + " -$" + getTotal();
         }
 
     }
