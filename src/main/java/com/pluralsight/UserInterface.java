@@ -87,7 +87,7 @@ public class UserInterface {
             case "3" -> bread = "rye";
             case "4" -> bread = "wrap";
             default -> {
-                System.out.println("please try again ");
+                System.out.println("Please try again.");
                 return;
             }
         }
@@ -105,7 +105,7 @@ public class UserInterface {
             case "2" -> size = "8";
             case "3" -> size = "12";
             default -> {
-                System.out.println("please try again ");
+                System.out.println("Please try again.");
                 return;
             }
         }
@@ -122,7 +122,7 @@ public class UserInterface {
         } else if (toastedChoice.equals("2")) {
             toasted = false;
         } else {
-            System.out.println("please try again ");
+            System.out.println("Please try again.");
             return;
         }
 
@@ -149,7 +149,7 @@ public class UserInterface {
             case "2" -> size = "Medium";
             case "3" -> size = "Large";
             default -> {
-                System.out.println("please try again ");
+                System.out.println("Please try again.");
                 return;
             }
         }
@@ -168,7 +168,7 @@ public class UserInterface {
             case "3" -> flavor = "iced tea";
             case "4" -> flavor = "water";
             default -> {
-                System.out.println("please try again ");
+                System.out.println("Please try again.");
                 return;
             }
         }
@@ -193,7 +193,7 @@ public class UserInterface {
             case "3" -> chipType = "sour cream";
             case "4" -> chipType = "salt and vinegar";
             default -> {
-                System.out.println("please try again ");
+                System.out.println("Please try again.");
                 return;
             }
         }
@@ -221,7 +221,7 @@ public class UserInterface {
                 case "2" -> meatName = "Ham";
                 case "3" -> meatName = "Salami";
                 default ->{
-                    System.out.println("please try again ");
+                    System.out.println("Please try again.");
                     return;
                 }
 
@@ -239,7 +239,7 @@ public class UserInterface {
             } else if (extraChoice.equals("2")) {
                 extraPortion = false;
             } else {
-                System.out.println("please try again ");
+                System.out.println("Please try again.");
                 return;
             }
 
@@ -270,7 +270,7 @@ public class UserInterface {
                 case "3" -> cheeseName = "Cheddar";
                 case "4" -> cheeseName = "Swiss";
                 default -> {
-                    System.out.println("please try again ");
+                    System.out.println("Please try again.");
                     return;
                 }
             }
@@ -287,7 +287,7 @@ public class UserInterface {
             } else if (extraChoice.equals("2")) {
                 extraPortion = false;
             } else {
-                System.out.println("please try again ");
+                System.out.println("Please try again.");
                 return;
             }
 
