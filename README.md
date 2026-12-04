@@ -87,11 +87,7 @@ the order.
      or three sentences: what it does and why you chose to write it that way. This is what you show on
      demo day and what you talk about in an interview. -->
 ```java
-LocalDate today = LocalDate.now();
-
-// calculate the date range for the previous calendar year
-LocalDate start = today.withDayOfYear(1).minusYears(1);
-LocalDate end = today.withDayOfYear(1).minusDays(1);
+isExtraPortion() ? total.add(super.getPrice(size)): total;
 
 
 ```
