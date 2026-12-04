@@ -30,7 +30,7 @@ public class Cheese extends PremiumTopping {
                     "Invalid size "
             );
         }
-        return isExtraPortion() ? total.add(super.getPrice(size)) : super.getPrice(size);
+        return isExtraPortion() ? total.add(super.getPrice(size)) : total;
     }
 
     public String getDescription() {

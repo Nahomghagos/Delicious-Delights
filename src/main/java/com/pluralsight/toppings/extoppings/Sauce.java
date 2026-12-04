@@ -10,13 +10,9 @@ public class Sauce extends Topping {
         super(name);
 
     }
-@Override
-public BigDecimal getPrice(String size){
+    @Override
+    public BigDecimal getPrice(String size) {
         return BigDecimal.ZERO;
-}
-
-public String getDescription(){
-        return getName();
-}
+    }
 
 }

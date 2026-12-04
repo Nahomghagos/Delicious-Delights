@@ -13,7 +13,7 @@ public class Order {
     }
     public void addItem(OrderItem item) {
         items.add(item);
-        empty = false;
+        empty= false;
     }
     public boolean isEmpty() {
         return empty;
@@ -22,7 +22,7 @@ public class Order {
         return items;
     }
     public BigDecimal getTotal(){
-        BigDecimal total = new BigDecimal(0);
+        BigDecimal total = BigDecimal.ZERO;
 
         for (OrderItem item : items) {
             total = total.add(item.getPrice());
@@ -38,7 +38,7 @@ public class Order {
             receipt += item.getDescription() + " -$" + item.getPrice() + "\n";
 
             }
-        return  receipt += "total" + " -$" + getTotal();
+        return receipt + ("total" + " -$" + getTotal());
         }
 
     }

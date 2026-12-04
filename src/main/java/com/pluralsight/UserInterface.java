@@ -374,7 +374,7 @@ public class UserInterface {
         RegularTopping topping = new RegularTopping(toppingName);
         sandwich.addTopping(topping);
     }
-    public static void addBLT (Order order){
+    private static void addBLT (Order order){
         Sandwich sandwich = new Sandwich("White","8",true);
 
         sandwich.addTopping(new Meat(false,"Bacon"));
@@ -386,7 +386,7 @@ public class UserInterface {
         order.addItem(sandwich);
         System.out.println(order.getReceiptText());
     }
-    public static void addPhillyCheeseSteak (Order order){
+    private static void addPhillyCheeseSteak (Order order){
         Sandwich sandwich = new Sandwich("White","8",true);
 
         sandwich.addTopping(new Meat(false,"Steak"));

@@ -3,7 +3,6 @@ package com.pluralsight.toppings.extoppings;
 import com.pluralsight.toppings.PremiumTopping;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
 import java.util.Map;
 
 public class Meat extends PremiumTopping {
@@ -20,7 +19,6 @@ public class Meat extends PremiumTopping {
     @Override
     public BigDecimal getPrice(String size){
 
-
         BigDecimal total = price.get(size);
 
         if (total == null){
@@ -28,7 +26,7 @@ public class Meat extends PremiumTopping {
                     "Invalid size "
             );
         }
-        return isExtraPortion() ? total.add(super.getPrice(size)): super.getPrice(size);
+        return isExtraPortion() ? total.add(super.getPrice(size)): total;
     }
     public String getDescription(){
         return getName() + " sandwich";

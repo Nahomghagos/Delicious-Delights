@@ -3,7 +3,6 @@ package com.pluralsight.items;
 import com.pluralsight.order.OrderItem;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
 import java.util.Map;
 
 
